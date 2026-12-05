@@ -297,6 +297,55 @@ table.stock tbody tr:hover,.li:hover{background:var(--sunk)}
 .auth .card input{border:1px solid #dbe2ec;border-radius:10px;font-size:18px;padding:11px 12px}
 .auth .card input:focus{outline:none;border-color:var(--accent)}
 .auth .card button.primary{border-radius:10px;padding:12px;font-size:15px}
+
+/* ---- overview ---- */
+.hhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.rng{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.rng button{border:0;border-right:1px solid var(--line);border-radius:0;background:#fff;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink);min-height:0}
+.rng button:last-child{border-right:0}.rng button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:14px}
+@media (max-width:560px){.kgrid{grid-template-columns:1fr}}
+.kgrp h4{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.krow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+@media (max-width:640px){.krow{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+.kt{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #dde4ef;border-top:4px solid var(--c,var(--accent));border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kt:hover{background:var(--sunk)}.kt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kt .kl{font-size:13.5px;font-weight:600;color:var(--ink)}
+.kt .kv{font-size:30px;font-weight:700;line-height:1.15;color:var(--ink)}
+.kt .ks{font-size:12.5px;color:var(--muted)}
+.kt.zero .kv{color:var(--idle)}
+.kt.al{background:color-mix(in srgb,var(--c) 7%,#fff)}.kt.al .kv{color:var(--c)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.cols2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #dde4ef;border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(21,54,111,.05);min-width:0}
+.chd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chd h3{margin:0}.chd p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dchart{width:100%;height:auto;display:block}
+.dchart text{font-size:11px;fill:var(--muted);font-family:var(--f-body)}
+.dchart .gl{stroke:var(--line);stroke-width:1}
+.dchart .g:hover .hit{fill:var(--sunk)}.dchart .hit{fill:transparent}
+.dchart .we{fill:#f7f9fc}
+.dwrap{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
+@media (max-width:560px){.dwrap{grid-template-columns:1fr;justify-items:center}}
+.donut{width:180px;max-width:100%}.donut circle.arc{cursor:pointer}.donut circle.arc:hover{opacity:.85}
+.donut .dn1{font-size:30px;font-weight:700;fill:var(--ink);font-family:var(--f-body)}.donut .dn2{font-size:12px;fill:var(--muted);font-family:var(--f-body)}
+.shl{list-style:none;margin:0;padding:0;width:100%}
+.shl li{display:grid;grid-template-columns:12px 1fr 40px 46px;gap:8px;align-items:center;padding:5px 6px;border-radius:4px;cursor:pointer;font-size:14px}
+.shl li:hover{background:var(--sunk)}.shl b{width:12px;height:12px;border-radius:3px}.shl em{font-style:normal;font-weight:700;text-align:right}.shl small{color:var(--muted);text-align:right}
+.hb{display:grid;grid-template-columns:minmax(120px,190px) 1fr 92px;gap:10px;align-items:center;padding:4px;border-radius:4px;font-size:13.5px}
+.hb:hover{background:var(--sunk)}.hb .hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .hbar{display:flex;height:16px;gap:2px;background:var(--idle-soft);border-radius:3px;overflow:hidden}.hb .hbar i{display:block;height:100%}
+.hb .hv{text-align:right;font-size:13px;white-space:nowrap}.hb .hv b{font-size:13.5px}
+.hb .hv .pill{margin-left:4px}
+table.lt{width:100%;border-collapse:collapse;font-size:14px}
+table.lt th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:7px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+table.lt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.lt tr[data-go]{cursor:pointer}table.lt tr[data-go]:hover td{background:var(--sunk)}
+table.lt .n{text-align:right;white-space:nowrap}
+.mt{margin-top:14px}
+.hnote{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -315,6 +364,7 @@ table.stock tbody tr:hover,.li:hover{background:var(--sunk)}
     <a href="#check" data-tab="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>ตรวจก่อนกลับ</a>
     <a href="#stock" data-tab="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7M12 11v10"/></svg>สต็อก <span class="badge" id="badgeReorder" hidden></span></a>
     <div class="grp">รายงาน</div>
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>ภาพรวม</a>
     <a href="#summary" data-tab="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></svg>สรุป <span class="badge" id="badgeMissing" hidden></span></a>
     <a href="#history" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 3.5v5h5"/></svg>ประวัติ</a>
     <div class="grp">ตั้งค่า</div>
@@ -457,6 +507,14 @@ table.stock tbody tr:hover,.li:hover{background:var(--sunk)}
   </section>
 
   <!-- SUMMARY -->
+  <section class="tab" id="tab-home" hidden>
+    <div class="hhead">
+      <div><h2>ภาพรวม</h2><p class="lead" id="homeSub">สถานะเครื่องมือ สต็อก และการตรวจก่อนกลับ ในหน้าเดียว</p></div>
+      <div class="rng" id="homeRng" role="group" aria-label="ช่วงเวลา"><button type="button" data-rng="14">14 วัน</button><button type="button" data-rng="30" aria-pressed="true">30 วัน</button><button type="button" data-rng="60">60 วัน</button></div>
+    </div>
+    <div id="homeBody"></div>
+  </section>
+
   <section class="tab" id="tab-summary" hidden>
     <div>
       <h2>สรุป 30 วันล่าสุด</h2>
@@ -708,7 +766,7 @@ function renderCatOptions(){const v=$('iCat').value;$('iCat').innerHTML=CATS.map
 renderCatOptions();
 
 /* tabs */
-const TABS=['stock','check','summary','tools','users','history'];
+const TABS=['home','stock','check','summary','tools','users','history'];
 function show(tab){if(!TABS.includes(tab)||(tab==='users'&&!S.isAdmin))tab='stock';
   TABS.forEach(t=>$('tab-'+t).hidden=t!==tab);
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1003,6 +1061,99 @@ function actualUsage(it){
 function gauge(it,c){const cap=Math.max(num(it.maxStock),c.rop*2,c.on,1);
   return `<div class="gauge ${c.status==='crit'?'c':c.status==='reorder'?'r':''}"><b style="width:${Math.min(100,c.on/cap*100)}%"></b>${c.ready?`<i style="left:${Math.min(100,c.rop/cap*100)}%" title="จุดสั่งซื้อ"></i>`:''}</div>`}
 
+
+/* ---- overview ---- */
+S.homeRange=30;
+function renderHome(){
+  const el=$('homeBody');if(!el)return;
+  const N=S.homeRange,r=recent(N),ck=todayCheck(),byDay={};r.forEach(c=>byDay[c.day]=c);
+  const items=S.items,miss=items.filter(i=>i.status==='missing'),dmg=items.filter(i=>i.status==='damaged');
+  const tagged=ck?(ck.tagged||[]).length:null;
+  const rows=S.stock.map(it=>({it,c:calc(it)})),cnt=k=>rows.filter(x=>x.c.status===k).length;
+  const fails=r.reduce((n,c)=>n+(c.machineFails||[]).length,0);
+  const days=[];for(let k=N-1;k>=0;k--)days.push(dayOf(new Date(Date.now()-k*864e5)));
+  const workDays=days.filter(d=>new Date(d+'T00:00').getDay()!==0).length;
+  const pct=workDays?Math.round(r.length/workDays*100):0;
+  const C={bad:'#c8322b',warn:'#a86f00',good:'#1f8a4c',dmg:'#6f42a8',idle:'#9aa6b8',navy:'#15366f',info:'#2a5fb0'};
+  const kt=(l,v,sub,c,go,al)=>`<button type="button" class="kt${al?' al':''}${v===0?' zero':''}" style="--c:${c}" data-go="${go}"><span class="kl">${l}</span><span class="kv">${v}</span><span class="ks">${sub}</span></button>`;
+  $('homeSub').textContent=`ข้อมูล ${N} วันล่าสุด · อัปเดต ${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.`;
+  const K=`<div class="kgrid">
+    <div class="kgrp"><h4>เครื่องมือบนบอร์ด</h4><div class="krow">
+      ${kt('ทั้งหมด',items.length,'ช่องบนบอร์ด',C.navy,'tools')}
+      ${kt('หายค้าง',miss.length,miss.length?'ต้องตามคืน':'ครบทุกช่อง',C.bad,'summary',miss.length>0)}
+      ${kt('ชำรุด',dmg.length,'รอซ่อม / เปลี่ยน',C.dmg,'summary',dmg.length>0)}
+      ${kt('ยืมอยู่',tagged===null?'—':tagged,tagged===null?'ยังไม่ได้ตรวจวันนี้':'จากการตรวจวันนี้',C.warn,'check',tagged>0)}</div></div>
+    <div class="kgrp"><h4>สต็อกอะไหล่และเครื่องมือ</h4><div class="krow">
+      ${kt('รายการ',rows.length,'ในสต็อก',C.navy,'stock')}
+      ${kt('ต่ำกว่า Safety',cnt('crit'),'สั่งด่วน',C.bad,'stock',cnt('crit')>0)}
+      ${kt('ถึงจุดสั่งซื้อ',cnt('reorder'),'ควรสั่งซื้อ',C.warn,'stock',cnt('reorder')>0)}
+      ${kt('ยังไม่ตั้งค่า',cnt('setup'),'ไม่มี lead time / การใช้',C.idle,'stock')}</div></div>
+    <div class="kgrp"><h4>ตรวจก่อนกลับ</h4><div class="krow">
+      ${kt('วันนี้',ck?'✓':'—',ck?'ตรวจแล้ว'+(ck.checker?' · '+esc(ck.checker):''):'ยังไม่ได้ตรวจ',ck?C.good:C.warn,ck?'history':'check',!ck)}
+      ${kt('ความสม่ำเสมอ',pct+'%',`ตรวจ ${r.length} จาก ${workDays} วันทำงาน`,pct>=90?C.good:pct>=70?C.warn:C.bad,'history')}
+      ${kt('ข้อไม่ผ่าน',fails,`เครื่องจักร · ${N} วัน`,C.warn,'summary',fails>0)}</div></div></div>`;
+
+  /* daily chart */
+  const W=760,H=220,pl=28,pr=8,pt=12,pb=30,iw=W-pl-pr,ih=H-pt-pb,bw=iw/days.length;
+  const val=d=>{const c=byDay[d];return c?{m:(c.missing||[]).length,t:(c.tagged||[]).length,d:(c.damaged||[]).length,f:(c.machineFails||[]).length}:null};
+  const mx=Math.max(3,...days.map(d=>{const v=val(d);return v?v.m+v.t+v.d:0}));
+  const step=Math.ceil(mx/3),top=step*3,y=v=>pt+ih-v/top*ih;
+  let g='';for(let k=0;k<=3;k++){const v=k*step;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+  const lblEvery=days.length>30?7:days.length>14?3:1;
+  days.forEach((d,k)=>{const x=pl+k*bw,v=val(d),dt=new Date(d+'T00:00'),sun=dt.getDay()===0;
+    let bars='',tip=dmy(d)+(sun?' (อาทิตย์)':'');
+    if(sun)g+=`<rect class="we" x="${x}" y="${pt}" width="${bw}" height="${ih}"/>`;
+    if(v){let acc=0;[['m',C.bad],['t',C.warn],['d',C.dmg]].forEach(([k2,col])=>{const n=v[k2];if(!n)return;const h=n/top*ih;bars+=`<rect x="${x+bw*.18}" y="${y(acc+n)}" width="${bw*.64}" height="${h}" rx="2" fill="${col}"/>`;acc+=n});
+      if(!acc)bars+=`<rect x="${x+bw*.18}" y="${y(0)-3}" width="${bw*.64}" height="3" rx="1" fill="${C.good}"/>`;
+      tip+=` · ขาด ${v.m} · ยืม ${v.t} · ชำรุด ${v.d} · เครื่องไม่ผ่าน ${v.f} ข้อ`+(byDay[d].checker?' · ผู้ตรวจ '+byDay[d].checker:'');
+    }else if(!sun){bars+=`<circle cx="${x+bw/2}" cy="${y(0)-4}" r="2.5" fill="none" stroke="${C.idle}" stroke-width="1.5"/>`;tip+=' · ไม่ได้ตรวจ'}
+    g+=`<g class="g"><rect class="hit" x="${x}" y="${pt}" width="${bw}" height="${ih}"/>${bars}<title>${esc(tip)}</title></g>`;
+    if((days.length-1-k)%lblEvery===0)g+=`<text x="${x+bw/2}" y="${H-pb+16}" text-anchor="middle">${dt.getDate()}/${dt.getMonth()+1}</text>`});
+  const chart=`<div class="card"><div class="chd"><div><h3>ผลตรวจก่อนกลับรายวัน</h3><p>จำนวนเครื่องมือที่ขาด ยืม และชำรุด ในแต่ละวัน · เส้นเขียว = ครบ</p></div>
+    <div class="legend"><span><b style="background:${C.bad}"></b>ขาด</span><span><b style="background:${C.warn}"></b>ยืมอยู่</span><span><b style="background:${C.dmg}"></b>ชำรุด</span><span><b style="background:${C.good}"></b>ครบ</span><span><b style="border:1.5px solid ${C.idle};border-radius:50%;background:none"></b>ไม่ได้ตรวจ</span></div></div>
+    <svg class="dchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟผลตรวจรายวัน">${g}</svg></div>`;
+
+  /* stock donut */
+  const segs=[['crit','ต่ำกว่า Safety',C.bad],['reorder','ถึงจุดสั่งซื้อ',C.warn],['ok','ปกติ',C.good],['setup','ยังไม่ตั้งค่า',C.idle]].map(([k,l,c])=>({k,l,c,n:cnt(k)}));
+  const tot=rows.length,R=60,CIR=2*Math.PI*R;let off=0,arcs='';
+  segs.forEach(sg=>{if(!sg.n)return;const len=sg.n/tot*CIR;arcs+=`<circle class="arc" data-go="stock" cx="90" cy="90" r="${R}" fill="none" stroke="${sg.c}" stroke-width="26" stroke-dasharray="${len} ${CIR-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${sg.l} ${sg.n}</title></circle>`;off+=len});
+  if(!tot)arcs=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--idle-soft)" stroke-width="26"/>`;
+  const donut=`<div class="card"><div class="chd"><div><h3>สถานะสต็อก</h3><p>เทียบคงเหลือกับจุดสั่งซื้อและ Safety stock</p></div></div>
+    <div class="dwrap"><svg class="donut" viewBox="0 0 180 180">${arcs}<text class="dn1" x="90" y="94" text-anchor="middle">${tot}</text><text class="dn2" x="90" y="113" text-anchor="middle">รายการ</text></svg>
+    <ul class="shl">${segs.map(sg=>`<li data-go="stock"><b style="background:${sg.c}"></b><span>${sg.l}</span><em>${sg.n}</em><small>${tot?Math.round(sg.n/tot*100):0}%</small></li>`).join('')}</ul></div></div>`;
+
+  /* machines */
+  const ms=MACH_LIST.map(m=>({m,used:r.filter(c=>(c.used||[]).includes(m.label)).length,fail:r.reduce((n,c)=>n+(c.machineFails||[]).filter(f=>f.startsWith(m.label+':')).length,0)})).sort((a,b)=>b.used-a.used||b.fail-a.fail);
+  const umax=Math.max(1,...ms.map(x=>x.used));
+  const mach=`<div class="card"><div class="chd"><div><h3>การใช้งานเครื่องจักร</h3><p>จำนวนวันที่เปิดใช้ และข้อตรวจที่ไม่ผ่าน (${N} วัน)</p></div></div>
+    ${ms.map(x=>`<div class="hb"><span class="hl" title="${esc(x.m.label)}">${esc(x.m.label)}</span><span class="hbar"><i style="width:${x.used/umax*100}%;background:${C.navy}"></i></span><span class="hv"><b>${x.used}</b> วัน${x.fail?`<span class="pill warn">${x.fail}</span>`:''}</span></div>`).join('')}</div>`;
+
+  /* stock usage */
+  const lim=Date.now()-N*864e5,use={};
+  S.moves.forEach(m=>{if(m.baseline||new Date(m.ts)<lim)return;const q=m.type==='out'?num(m.qty):m.type==='count'?num(m.before)-num(m.after):0;if(q>0)use[m.itemId]=(use[m.itemId]||0)+q});
+  const ur=Object.entries(use).map(([id,q])=>({it:S.stock.find(x=>x.id===id),q})).filter(x=>x.it).sort((a,b)=>b.q-a.q).slice(0,8);
+  const qmax=ur.length?ur[0].q:1;
+  const usage=`<div class="card"><div class="chd"><div><h3>เบิกใช้มากที่สุด</h3><p>จากการเบิกออกและการนับรอบ (${N} วัน)</p></div></div>
+    ${ur.length?ur.map(x=>`<div class="hb" data-go="stock" style="cursor:pointer"><span class="hl" title="${esc(x.it.name)}"><span class="code">${esc(x.it.code)}</span></span><span class="hbar"><i style="width:${x.q/qmax*100}%;background:${C.info}"></i></span><span class="hv"><b>${fmt(x.q,x.it.unit)}</b> ${esc(x.it.unit||'')}</span></div>`).join(''):`<div class="empty">ยังไม่มีการเบิกใน ${N} วัน</div>`}</div>`;
+
+  /* categories */
+  const cats=CATS.map(c=>{const a=items.filter(i=>i.cat===c.id);return {c,n:a.length,m:a.filter(i=>i.status==='missing').length,d:a.filter(i=>i.status==='damaged').length}}).filter(x=>x.n);
+  const catc=`<div class="card"><div class="chd"><div><h3>เครื่องมือตามหมวด</h3><p>สัดส่วนช่องที่อยู่ครบ หายค้าง และชำรุด</p></div>
+    <div class="legend"><span><b style="background:${C.good}"></b>อยู่ครบ</span><span><b style="background:${C.bad}"></b>หายค้าง</span><span><b style="background:${C.dmg}"></b>ชำรุด</span></div></div>
+    ${cats.length?cats.map(x=>{const ok=x.n-x.m-x.d;return `<div class="hb" data-go="tools" style="cursor:pointer"><span class="hl" title="${esc(catName(x.c))}">${esc(x.c.name)}</span><span class="hbar">${ok?`<i style="flex:${ok};background:${C.good}"></i>`:''}${x.m?`<i style="flex:${x.m};background:${C.bad}"></i>`:''}${x.d?`<i style="flex:${x.d};background:${C.dmg}"></i>`:''}</span><span class="hv"><b>${ok}</b>/${x.n}</span></div>`}).join(''):`<div class="empty">บอร์ดยังว่างอยู่</div>`}</div>`;
+
+  /* recent checks */
+  const lastN=S.checks.slice(0,6);
+  const recentT=`<div class="card"><div class="chd"><div><h3>การตรวจล่าสุด</h3><p>แตะแถวเพื่อดูประวัติทั้งหมด</p></div></div>
+    ${lastN.length?`<div style="overflow-x:auto"><table class="lt"><thead><tr><th>วันที่</th><th>ผู้ตรวจ</th><th class="n">ขาด</th><th class="n">ยืม</th><th class="n">ชำรุด</th><th class="n">ไม่ผ่าน</th></tr></thead><tbody>${lastN.map(c=>{const m=(c.missing||[]).length,t=(c.tagged||[]).length,d=(c.damaged||[]).length,f=(c.machineFails||[]).length;
+      return `<tr data-go="history"><td>${dmy(c.day)}</td><td>${esc(c.checker||'—')}</td><td class="n">${m?`<span class="pill bad">${m}</span>`:'0'}</td><td class="n">${t?`<span class="pill warn">${t}</span>`:'0'}</td><td class="n">${d?`<span class="pill dmg">${d}</span>`:'0'}</td><td class="n">${f?`<span class="pill warn">${f}</span>`:'0'}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty">ยังไม่มีการบันทึกผลตรวจ</div>`}</div>`;
+
+  el.innerHTML=K+`<div class="mt">${chart}</div><div class="cols2 mt">${donut}${usage}</div><div class="cols2 mt">${mach}${catc}</div><div class="mt">${recentT}</div>`+
+    (N>30&&S.checks.length>=60?`<p class="hnote">กราฟรายวันแสดงการตรวจ 60 ครั้งล่าสุด</p>`:'');
+}
+$('tab-home').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;show(t.dataset.go);try{history.replaceState(null,'','#'+t.dataset.go)}catch(_){}});
+$('homeRng').addEventListener('click',e=>{const b=e.target.closest('[data-rng]');if(!b)return;S.homeRange=+b.dataset.rng;$('homeRng').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHome()});
+{const _ra=renderAll;renderAll=function(){_ra();renderHome()};const _rs=renderStock;renderStock=function(){_rs();renderHome()}}
 function renderStock(){
   const rows=S.stock.map(it=>({it,c:calc(it)}));
   const crit=rows.filter(r=>r.c.status==='crit'),reo=rows.filter(r=>r.c.status==='reorder'),setup=rows.filter(r=>r.c.status==='setup');
@@ -1282,7 +1433,7 @@ async function startSession(user){
   unsubs.push(db.collection('checks').orderBy('day','desc').limit(60).onSnapshot(s=>{S.checks=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},onErr));
   unsubs.push(db.doc('config/machines').onSnapshot(d=>{S.models=d.exists?{...d.data()}:{};applyModels()},onErr));
   unsubs.push(db.collection('stock').onSnapshot(s=>{S.stock=s.docs.map(d=>({id:d.id,...d.data()}));S.loadedStock=true;renderStock()},onErr));
-  unsubs.push(db.collection('moves').orderBy('ts','desc').limit(1000).onSnapshot(s=>{S.moves=s.docs.map(d=>({id:d.id,...d.data()}));if(S.ksel)renderKSheet()},onErr));
+  unsubs.push(db.collection('moves').orderBy('ts','desc').limit(1000).onSnapshot(s=>{S.moves=s.docs.map(d=>({id:d.id,...d.data()}));if(S.ksel)renderKSheet();renderHome()},onErr));
   unsubs.push(db.doc('users/'+user.uid).onSnapshot(d=>{const q=d.exists?d.data():null;if(!q||q.active!==true||q.role!==S.me.role){AUTH.signOut();return}$('whoRole').textContent=[q.position||'',q.grade||'',q.empId].filter(Boolean).join(' · ')},()=>{}));
   if(S.isAdmin)unsubs.push(db.collection('users').onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));renderUsers()},onErr));
 }
