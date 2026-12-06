@@ -1338,7 +1338,8 @@ function clWho(){if(S.me)return {by:S.me.name,byUid:S.me.uid,byEmp:S.me.empId||'
 async function logCheck(action,before,after,who){
   const changes=action==='delete'?['ลบผลตรวจทั้งรอบ']:clDiff(before,after);
   if(action!=='delete'&&!changes.length)return;
-  await S.db.collection('checkLog').add({at:new Date().toISOString(),action,checkId:before.id||before.day,day:before.day,changes,before:clSnap(before),...(who||clWho())})}
+  // TEMP until checkLog rules are published: don't block edits if the log can't be written
+  try{await S.db.collection('checkLog').add({at:new Date().toISOString(),action,checkId:before.id||before.day,day:before.day,changes,before:clSnap(before),...(who||clWho())})}catch(e){console.warn('checkLog not written',e)}}
 function renderLog(){const el=$('checkLog');if(!el)return;
   const AL={edit:['แก้ไข','warn'],delete:['ลบ','bad'],resave:['บันทึกซ้ำ','mute']};
   el.innerHTML=S.clog.length?S.clog.map(l=>{const a=AL[l.action]||[l.action,'mute'],d=new Date(l.at);
