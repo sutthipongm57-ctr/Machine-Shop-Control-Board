@@ -529,9 +529,10 @@ table.lt .n{text-align:right;white-space:nowrap}
   <section class="tab" id="tab-history" hidden>
     <div>
       <h2>ประวัติการตรวจ</h2>
-      <p class="lead">ผลตรวจก่อนกลับย้อนหลัง 60 วัน กด "แก้ไข" เพื่อแก้รายการที่บันทึกผิด หรือลบผลตรวจทั้งรอบ</p>
+      <p class="lead">แก้ไขหรือลบผลตรวจที่บันทึกผิดได้ ทุกการแก้ไขถูกเก็บไว้ใน "บันทึกการแก้ไข" ด้านล่าง ลบไม่ได้</p>
     </div>
     <div class="panel"><div class="list" id="checkHist"></div></div>
+    <div class="panel"><h3>บันทึกการแก้ไข</h3><p class="lead" style="margin:0 0 8px">ใครแก้ไข ลบ หรือบันทึกผลตรวจซ้ำ เมื่อไร และเปลี่ยนอะไร (100 รายการล่าสุด)</p><div class="list" id="checkLog"></div></div>
   </section>
 </main>
 </div>
@@ -586,6 +587,7 @@ table.lt .n{text-align:right;white-space:nowrap}
       <div><div class="eyebrow">แก้ไขผลตรวจ</div><h2 id="hTitle"></h2></div>
       <button class="small" id="hClose" type="button">ปิด</button>
     </div>
+    <label class="f">ชื่อผู้แก้ไข (บันทึกในประวัติ)<input type="text" id="hBy" placeholder="ชื่อของคุณ"></label>
     <label class="f">ผู้ตรวจ<input type="text" id="hChecker"></label>
     <div id="hMissWrap" style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">บันทึกว่าขาด</span><div class="checks" id="hMiss"></div><span class="lead" style="margin:0;font-size:.84rem">ติ๊กออกถ้าบันทึกผิด ของชิ้นนั้นจะกลับเป็นอยู่ที่บอร์ด</span></div>
     <div id="hDmgWrap" style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">บันทึกว่าชำรุด</span><div class="checks" id="hDmg"></div></div>
@@ -903,7 +905,7 @@ $('cSubmit').addEventListener('click',()=>{
     for(const it of found)await S.db.doc('items/'+it.id).update({status:'in',missingSince:''});
     for(const it of repaired)await S.db.doc('items/'+it.id).update({status:'in',damagedSince:''});
     for(const it of dmg)await S.db.doc('items/'+it.id).update({status:'damaged',damagedSince:now});
-    await S.db.doc('checks/'+day).set({day,ts:now,checker,missing:miss.map(i=>i.code),tagged:tag.map(i=>i.code),found:found.map(i=>i.code),damaged:dmg.map(i=>i.code),repaired:repaired.map(i=>i.code),stillMissing:S.items.filter(i=>i.status==='missing'&&!found.includes(i)).map(i=>i.code),machineFails:fails,used,materialOk:!matBad,materialNote:matBad?$('matNote').value.trim():'',areaOk:$('areaOk').checked,batteryCharged:$('battOk').checked,note:$('cNote').value.trim()});
+    {const _n={day,ts:now,checker,missing:miss.map(i=>i.code),tagged:tag.map(i=>i.code),found:found.map(i=>i.code),damaged:dmg.map(i=>i.code),repaired:repaired.map(i=>i.code),stillMissing:S.items.filter(i=>i.status==='missing'&&!found.includes(i)).map(i=>i.code),machineFails:fails,used,materialOk:!matBad,materialNote:matBad?$('matNote').value.trim():'',areaOk:$('areaOk').checked,batteryCharged:$('battOk').checked,note:$('cNote').value.trim()};const _p=S.checks.find(c=>c.id===day);if(_p)await logCheck('resave',{..._p,id:day},_n,S.me?null:{by:checker});await S.db.doc('checks/'+day).set(_n);}
     store.set('msc:name',checker);
     S.chk={mark:{},found:new Set(),mach:{},used:{}};renderMach();
     $('matOk').checked=true;$('matNote').value='';$('matNoteWrap').hidden=true;$('areaOk').checked=false;$('battOk').checked=false;$('cNote').value='';
@@ -1223,12 +1225,41 @@ $('kConfirmYes').addEventListener('click',()=>{const it=kcur();if(!it)return;run
 renderPreview();
 
 /* ===== edit / delete history ===== */
+
+/* ---- check edit log ---- */
+S.clog=[];
+const CL_LISTS=[['missing','ขาด'],['damaged','ชำรุด'],['tagged','ป้ายยืม'],['machineFails','เครื่องจักรไม่ผ่าน']];
+const CL_FIELDS=['checker','missing','damaged','tagged','machineFails','materialOk','materialNote','batteryCharged','areaOk','note','ts'];
+const clSnap=c=>{const o={};CL_FIELDS.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});return o};
+function clDiff(a,b){const out=[],yn=(v,y,n)=>v?y:n;
+  if((a.checker||'')!==(b.checker||''))out.push(`ผู้ตรวจ: ${a.checker||'—'} → ${b.checker||'—'}`);
+  CL_LISTS.forEach(([k,l])=>{const x=a[k]||[],y=b[k]||[],rm=x.filter(v=>!y.includes(v)),ad=y.filter(v=>!x.includes(v));
+    if(rm.length)out.push(`${l}: เอาออก ${rm.join(', ')}`);if(ad.length)out.push(`${l}: เพิ่ม ${ad.join(', ')}`)});
+  if((a.materialOk!==false)!==(b.materialOk!==false))out.push(`วัสดุ: ${yn(a.materialOk!==false,'ปกติ','ผิดปกติ')} → ${yn(b.materialOk!==false,'ปกติ','ผิดปกติ')}`);
+  if((a.materialNote||'')!==(b.materialNote||''))out.push(`รายละเอียดวัสดุ: "${a.materialNote||''}" → "${b.materialNote||''}"`);
+  if(!!a.batteryCharged!==!!b.batteryCharged)out.push(`แบตเตอรี่: ${yn(a.batteryCharged,'ชาร์จแล้ว','ยังไม่ชาร์จ')} → ${yn(b.batteryCharged,'ชาร์จแล้ว','ยังไม่ชาร์จ')}`);
+  if(!!a.areaOk!==!!b.areaOk)out.push(`พื้นที่: ${yn(a.areaOk,'เรียบร้อย','ยังไม่ยืนยัน')} → ${yn(b.areaOk,'เรียบร้อย','ยังไม่ยืนยัน')}`);
+  if((a.note||'')!==(b.note||''))out.push(`หมายเหตุ: "${a.note||''}" → "${b.note||''}"`);
+  return out}
+function clSummary(c){const p=['ผู้ตรวจ '+(c.checker||'—')];CL_LISTS.forEach(([k,l])=>{if((c[k]||[]).length)p.push(l+' '+c[k].join(', '))});
+  if(c.materialOk===false)p.push('วัสดุผิดปกติ'+(c.materialNote?' ('+c.materialNote+')':''));if(c.note)p.push('หมายเหตุ '+c.note);return p.join(' · ')}
+function clWho(){if(S.me)return {by:S.me.name,byUid:S.me.uid,byEmp:S.me.empId||''};const n=($('hBy')&&$('hBy').value.trim())||'';return {by:n||'—'}}
+async function logCheck(action,before,after,who){
+  const changes=action==='delete'?['ลบผลตรวจทั้งรอบ']:clDiff(before,after);
+  if(action!=='delete'&&!changes.length)return;
+  await S.db.collection('checkLog').add({at:new Date().toISOString(),action,checkId:before.id||before.day,day:before.day,changes,before:clSnap(before),...(who||clWho())})}
+function renderLog(){const el=$('checkLog');if(!el)return;
+  const AL={edit:['แก้ไข','warn'],delete:['ลบ','bad'],resave:['บันทึกซ้ำ','mute']};
+  el.innerHTML=S.clog.length?S.clog.map(l=>{const a=AL[l.action]||[l.action,'mute'],d=new Date(l.at);
+    const when=dmy(dayOf(d))+' '+hm(l.at);
+    const sub=esc((l.changes||[]).join(' · '))+(l.action==='delete'&&l.before?`<br>ข้อมูลเดิม: ${esc(clSummary(l.before))}`:'');
+    return li(`<b>${when}</b> · ${esc(l.by||'—')}${l.byEmp?` <span class="code">${esc(l.byEmp)}</span>`:''} · ผลตรวจวันที่ ${l.day?dmy(l.day):'—'}`,sub,`<span class="pill ${a[1]}">${a[0]}</span>`)}).join(''):`<div class="empty">ยังไม่มีการแก้ไข</div>`}
 let hsel=null;
 const hcur=()=>S.checks.find(c=>c.id===hsel);
 function hchips(id,arr){$(id).innerHTML=arr.map((v,i)=>`<label class="chk"><input type="checkbox" checked id="${id}-${i}" data-v="${esc(v)}">${esc(v)}</label>`).join('');$(id+'Wrap').hidden=!arr.length}
 function openH(id){hsel=id;const c=hcur();if(!c)return;
   $('hTitle').textContent='วันที่ '+dmy(c.day)+' · '+hm(c.ts);
-  $('hChecker').value=c.checker||'';$('hNote').value=c.note||'';
+  $('hChecker').value=c.checker||'';$('hNote').value=c.note||'';if(!$('hBy').value)$('hBy').value=store.get('msc:name')||'';
   hchips('hMiss',c.missing||[]);hchips('hDmg',c.damaged||[]);hchips('hTag',c.tagged||[]);hchips('hFail',c.machineFails||[]);
   $('hMatOk').checked=c.materialOk!==false;$('hMatBad').checked=c.materialOk===false;$('hMatNote').value=c.materialNote||'';
   $('hBatt').checked=!!c.batteryCharged;$('hArea').checked=!!c.areaOk;
@@ -1247,14 +1278,18 @@ $('hSave').addEventListener('click',()=>{const c=hcur();if(!c)return;
   const kept=id=>[...document.querySelectorAll('#'+id+' input')].filter(i=>i.checked).map(i=>i.dataset.v);
   const missing=kept('hMiss'),removed=(c.missing||[]).filter(x=>!missing.includes(x)),matBad=$('hMatBad').checked;
   const damaged=kept('hDmg'),removedD=(c.damaged||[]).filter(x=>!damaged.includes(x));
-  run($('hSave'),async()=>{await revertMissing(c,removed);await revertDmg(c,removedD);
-    await S.db.doc('checks/'+c.id).update({checker,note:$('hNote').value.trim(),missing,damaged,tagged:kept('hTag'),machineFails:kept('hFail'),materialOk:!matBad,materialNote:matBad?$('hMatNote').value.trim():'',batteryCharged:$('hBatt').checked,areaOk:$('hArea').checked,editedAt:new Date().toISOString()});
+  const upd={checker,note:$('hNote').value.trim(),missing,damaged,tagged:kept('hTag'),machineFails:kept('hFail'),materialOk:!matBad,materialNote:matBad?$('hMatNote').value.trim():'',batteryCharged:$('hBatt').checked,areaOk:$('hArea').checked,editedAt:new Date().toISOString()};
+  if(!S.me&&!$('hBy').value.trim()){toast('ใส่ชื่อผู้แก้ไข');$('hBy').focus();return}
+  if(!clDiff(c,upd).length){toast('ไม่มีอะไรเปลี่ยน');return}
+  run($('hSave'),async()=>{await logCheck('edit',c,upd);await revertMissing(c,removed);await revertDmg(c,removedD);
+    await S.db.doc('checks/'+c.id).update(upd);
     closeH()},removed.length?'แก้ไขแล้ว · '+removed.join(', ')+' กลับเป็นอยู่ที่บอร์ด':'แก้ไขผลตรวจแล้ว')});
 $('hDelete').addEventListener('click',()=>{const c=hcur();if(!c)return;const n=(c.missing||[]).length;
   $('hConfirmText').textContent='ลบผลตรวจวันที่ '+dmy(c.day)+' ถาวร?'+(n+(c.damaged||[]).length?' ของที่บันทึกว่าขาดหรือชำรุดในรอบนี้จะกลับเป็นอยู่ที่บอร์ด':'');$('hConfirm').hidden=false});
 $('hConfirmNo').addEventListener('click',()=>{$('hConfirm').hidden=true});
 $('hConfirmYes').addEventListener('click',()=>{const c=hcur();if(!c)return;
-  run($('hConfirmYes'),async()=>{await revertMissing(c,c.missing||[]);await revertDmg(c,c.damaged||[]);await S.db.doc('checks/'+c.id).delete();closeH()},'ลบผลตรวจแล้ว')});
+  if(!S.me&&!$('hBy').value.trim()){$('hConfirm').hidden=true;toast('ใส่ชื่อผู้แก้ไข');$('hBy').focus();return}
+  run($('hConfirmYes'),async()=>{await logCheck('delete',c,null);await revertMissing(c,c.missing||[]);await revertDmg(c,c.damaged||[]);await S.db.doc('checks/'+c.id).delete();closeH()},'ลบผลตรวจแล้ว')});
 
 /* undo latest stock movement */
 document.addEventListener('click',e=>{const b=e.target.closest('#kUndo');if(!b)return;
@@ -1289,6 +1324,7 @@ renderMach();renderAll();
   const onErr=e=>{if(e&&e.code==='revoked'){const b=$('dbBanner');b.hidden=false;b.textContent='สิทธิ์เข้าถึงข้อมูลถูกเปลี่ยน รีโหลดหน้าเพื่อเชื่อมต่อใหม่'}};
   db.collection('items').onSnapshot(s=>{S.items=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded=true;renderAll()},onErr);
   db.collection('checks').orderBy('day','desc').limit(60).onSnapshot(s=>{S.checks=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},onErr);
+  db.collection('checkLog').orderBy('at','desc').limit(100).onSnapshot(s=>{S.clog=s.docs.map(d=>({id:d.id,...d.data()}));renderLog()},onErr);
   db.doc('config/machines').onSnapshot(d=>{S.models=d.exists?{...d.data()}:{};applyModels()},onErr);
   db.collection('stock').onSnapshot(s=>{S.stock=s.docs.map(d=>({id:d.id,...d.data()}));S.loadedStock=true;renderStock()},onErr);
   db.collection('moves').orderBy('ts','desc').limit(1000).onSnapshot(s=>{S.moves=s.docs.map(d=>({id:d.id,...d.data()}));if(S.ksel)renderKSheet();renderHome()},onErr);

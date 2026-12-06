@@ -85,5 +85,15 @@ service cloud.firestore {
         || (active() && !('editedAt' in request.resource.data));
       allow delete: if isAdmin();
     }
+
+    // Permanent log of check edits / deletes / same-day re-saves. Append-only: nobody can change or remove it.
+    match /checkLog/{id} {
+      allow read: if active();
+      allow create: if active()
+        && request.resource.data.byUid == request.auth.uid
+        && request.resource.data.action in ['edit', 'delete', 'resave']
+        && (isAdmin() || request.resource.data.action == 'resave');
+      allow update, delete: if false;
+    }
   }
 }
