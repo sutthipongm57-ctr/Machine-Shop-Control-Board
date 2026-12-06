@@ -1097,22 +1097,26 @@ function renderHome(){
 
   /* daily chart */
   const W=760,H=220,pl=28,pr=8,pt=12,pb=30,iw=W-pl-pr,ih=H-pt-pb,bw=iw/days.length;
-  const val=d=>{const c=byDay[d];return c?{m:(c.missing||[]).length,t:(c.tagged||[]).length,d:(c.damaged||[]).length,f:(c.machineFails||[]).length}:null};
-  const mx=Math.max(3,...days.map(d=>{const v=val(d);return v?v.m+v.t+v.d:0}));
+  const td=today(),carried=d=>{const c=byDay[d],cm=c?(c.missing||[]):[];
+    if(d===td)return miss.filter(i=>!cm.includes(i.code)).length;
+    return c?(c.stillMissing||[]).filter(x=>!cm.includes(x)).length:0};
+  const val=d=>{const c=byDay[d],s=carried(d);if(!c&&!(d===td&&s))return null;
+    return {s,m:c?(c.missing||[]).length:0,t:c?(c.tagged||[]).length:0,d:c?(c.damaged||[]).length:0,f:c?(c.machineFails||[]).length:0,none:!c}};
+  const mx=Math.max(3,...days.map(d=>{const v=val(d);return v?v.s+v.m+v.t+v.d:0}));
   const step=Math.ceil(mx/3),top=step*3,y=v=>pt+ih-v/top*ih;
   let g='';for(let k=0;k<=3;k++){const v=k*step;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
   const lblEvery=days.length>30?7:days.length>14?3:1;
   days.forEach((d,k)=>{const x=pl+k*bw,v=val(d),dt=new Date(d+'T00:00'),sun=dt.getDay()===0;
     let bars='',tip=dmy(d)+(sun?' (อาทิตย์)':'');
     if(sun)g+=`<rect class="we" x="${x}" y="${pt}" width="${bw}" height="${ih}"/>`;
-    if(v){let acc=0;[['m',C.bad],['t',C.warn],['d',C.dmg]].forEach(([k2,col])=>{const n=v[k2];if(!n)return;const h=n/top*ih;bars+=`<rect x="${x+bw*.18}" y="${y(acc+n)}" width="${bw*.64}" height="${h}" rx="2" fill="${col}"/>`;acc+=n});
-      if(!acc)bars+=`<rect x="${x+bw*.18}" y="${y(0)-3}" width="${bw*.64}" height="3" rx="1" fill="${C.good}"/>`;
-      tip+=` · ขาด ${v.m} · ยืม ${v.t} · ชำรุด ${v.d} · เครื่องไม่ผ่าน ${v.f} ข้อ`+(byDay[d].checker?' · ผู้ตรวจ '+byDay[d].checker:'');
+    if(v){let acc=0;[['s','#e9a39e'],['m',C.bad],['t',C.warn],['d',C.dmg]].forEach(([k2,col])=>{const n=v[k2];if(!n)return;const h=n/top*ih;bars+=`<rect x="${x+bw*.18}" y="${y(acc+n)}" width="${bw*.64}" height="${h}" rx="2" fill="${col}"/>`;acc+=n});
+      if(!acc&&!v.none)bars+=`<rect x="${x+bw*.18}" y="${y(0)-3}" width="${bw*.64}" height="3" rx="1" fill="${C.good}"/>`;
+      tip+=(v.none?' · ยังไม่ได้ตรวจ':'')+` · หายค้าง ${v.s} · ขาดใหม่ ${v.m} · ยืม ${v.t} · ชำรุด ${v.d} · เครื่องไม่ผ่าน ${v.f} ข้อ`+(byDay[d]&&byDay[d].checker?' · ผู้ตรวจ '+byDay[d].checker:'');
     }else if(!sun){bars+=`<circle cx="${x+bw/2}" cy="${y(0)-4}" r="2.5" fill="none" stroke="${C.idle}" stroke-width="1.5"/>`;tip+=' · ไม่ได้ตรวจ'}
     g+=`<g class="g"><rect class="hit" x="${x}" y="${pt}" width="${bw}" height="${ih}"/>${bars}<title>${esc(tip)}</title></g>`;
     if((days.length-1-k)%lblEvery===0)g+=`<text x="${x+bw/2}" y="${H-pb+16}" text-anchor="middle">${dt.getDate()}/${dt.getMonth()+1}</text>`});
-  const chart=`<div class="card"><div class="chd"><div><h3>ผลตรวจก่อนกลับรายวัน</h3><p>จำนวนเครื่องมือที่ขาด ยืม และชำรุด ในแต่ละวัน · เส้นเขียว = ครบ</p></div>
-    <div class="legend"><span><b style="background:${C.bad}"></b>ขาด</span><span><b style="background:${C.warn}"></b>ยืมอยู่</span><span><b style="background:${C.dmg}"></b>ชำรุด</span><span><b style="background:${C.good}"></b>ครบ</span><span><b style="border:1.5px solid ${C.idle};border-radius:50%;background:none"></b>ไม่ได้ตรวจ</span></div></div>
+  const chart=`<div class="card"><div class="chd"><div><h3>ผลตรวจก่อนกลับรายวัน</h3><p>หายค้าง = ของที่หายตั้งแต่ก่อนหน้าและยังไม่เจอ · ขาดใหม่ = พบว่าขาดในการตรวจวันนั้น · เส้นเขียว = ครบ</p></div>
+    <div class="legend"><span><b style="background:#e9a39e"></b>หายค้าง</span><span><b style="background:${C.bad}"></b>ขาดใหม่</span><span><b style="background:${C.warn}"></b>ยืมอยู่</span><span><b style="background:${C.dmg}"></b>ชำรุด</span><span><b style="background:${C.good}"></b>ครบ</span><span><b style="border:1.5px solid ${C.idle};border-radius:50%;background:none"></b>ไม่ได้ตรวจ</span></div></div>
     <svg class="dchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟผลตรวจรายวัน">${g}</svg></div>`;
 
   /* stock donut */
